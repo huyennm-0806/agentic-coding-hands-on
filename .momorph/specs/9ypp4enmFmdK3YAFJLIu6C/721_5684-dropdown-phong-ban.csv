@@ -1,0 +1,56 @@
+No,itemId,itemName,nameJP,nameTrans,itemType,itemSubtype,buttonType,dataType,required,format,minLength,maxLength,defaultValue,validationNote,description,userAction,transitionNote,databaseTable,databaseColumn,databaseNote,qa
+"A","563:8027","Dropdown-List","部門フィルタードロップダウン","Department Filter Dropdown List","dropdown","","","integer","false","none","","","","","Purpose and Context
+Dropdown panel hiển thị danh sách phòng ban trong tổ chức. Chế độ single-select — người dùng chọn một phòng ban để lọc Kudos theo phòng ban của người nhận. Danh sách phòng ban được lấy từ bảng departments trong DB.
+
+Nguồn dữ liệu: 50 phòng ban nội bộ Sun* đã được seed vào bảng departments trong DB. Dropdown query dynamic từ DB.
+
+Display Elements:
+  - Container: Khung dropdown với viền vàng gold; nền tối; bo góc 8px; padding 6px
+  - Children: Danh sách item phòng ban; mỗi item hiển thị tên viết tắt (ví dụ: ""CEVC2""; ""OPD""; ""Infra"")
+  - Trigger button (khi đóng): Hiển thị phòng ban đang chọn hoặc placeholder mặc định + icon chevron
+  - Scrollable: Có (cần thiết với 50 phòng ban)
+
+Function & Logic:
+  - Chế độ chọn: Single-select
+  - Click trigger button: Mở dropdown panel
+  - Click bên ngoài / Escape: Đóng dropdown
+  - Click item phòng ban: Chọn làm bộ lọc; đóng dropdown; gọi API GET /api/kudos?department_id={id} để lấy Kudos đã lọc (server-side)
+  - Deselect: Click lại item đang chọn để bỏ lọc; gọi API không có department_id
+  - Không có search trong dropdown
+  - Empty state: ""Không có Kudos nào trong phòng ban này."" (EN: ""No Kudos found for this department."")
+  - Nguồn dữ liệu: Lấy từ DB (bảng departments); KHÔNG hardcode","on_click","Mở/đóng danh sách phòng ban để lọc; không chuyển trang","departments","id; name","Danh sách lấy từ bảng departments. Lọc Kudos qua users.department_id của người nhận.",""
+"A.1","I563:8027;563:7956","Phòng ban 1","選択済み部門項目","Selected Department Item","button","","text_only","","false","","","","","","Purpose and Context
+Item phòng ban trong trạng thái đang được chọn (selected). Hiển thị ""CEVC2"" với hiệu ứng glow.
+
+Display Elements:
+  - Label: Text tên phòng ban; font Montserrat; weight 700; size 16px; line-height 24px; letter-spacing 0.5px
+  - Layout: Flex row; gap 4px; padding 16px; height 56px
+  - State visual: Nền gold tint rgba(255; 234; 158; 0.1); border-radius 4px; text có text-shadow glow vàng
+
+Function & Logic:
+  - Click: Deselect phòng ban này; bỏ bộ lọc; hiển thị lại toàn bộ Kudos
+  - Hover: Hiển thị nền highlight nhẹ
+  - State selected: Nền gold tint + text glow","on_click","Deselect phòng ban; bỏ bộ lọc; hiển thị lại toàn bộ Kudos","","","",""
+"A.2","I563:8027;563:7957","Phòng ban 2","未選択部門項目","Unselected Department Item","others","list_item","","","false","","","","","","Purpose and Context
+Item phòng ban trong trạng thái chưa được chọn (unselected). Hiển thị ""CEVC3"" trên nền tối.
+
+Display Elements:
+  - Label: Text tên phòng ban; font Montserrat; weight 700; size 16px; line-height 24px; letter-spacing 0.5px; màu trắng
+  - Layout: Flex row; gap 4px; padding 16px; height 56px; nền transparent
+
+Function & Logic:
+  - Click: Chọn phòng ban làm bộ lọc; đóng dropdown; lọc Kudos theo department_id của người nhận
+  - Hover: Hiển thị nền highlight nhẹ
+  - State unselected: Nền transparent; text trắng không glow
+  - State selected: Chuyển sang nền gold tint + text glow (giống A.1)","on_click","Chọn phòng ban làm bộ lọc; đóng dropdown; lọc Kudos","","","",""
+"A.3","I563:8027;563:7958","Phòng ban 3","部門項目（例）","Department Item (Example)","others","list_item","","","false","","","","","","Purpose and Context
+Item phòng ban chưa được chọn. Hiển thị ""CEVC4"". Đây là ví dụ mẫu — mỗi item sẽ hiển thị tên phòng ban khác nhau từ bảng departments.
+
+Display Elements:
+  - Label: Text tên phòng ban; font Montserrat; weight 700; size 16px; line-height 24px; letter-spacing 0.5px; màu trắng
+  - Layout: Flex row; gap 4px; padding 16px; height 56px; nền transparent
+
+Function & Logic:
+  - Click: Chọn phòng ban làm bộ lọc; đóng dropdown; lọc Kudos
+  - Hover: Hiển thị nền highlight nhẹ
+  - State: Giống A.2","on_click","Chọn phòng ban làm bộ lọc; đóng dropdown; lọc Kudos","","","",""

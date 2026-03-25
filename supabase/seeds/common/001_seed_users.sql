@@ -1,0 +1,90 @@
+-- ==========================================
+-- Seed: Departments (50 Sun* internal departments)
+-- ==========================================
+
+INSERT INTO departments (id, name, slug) VALUES
+    (1,  'CTO',                    'cto'),
+    (2,  'SPD',                    'spd'),
+    (3,  'FCOV',                   'fcov'),
+    (4,  'CEVC1',                  'cevc1'),
+    (5,  'CEVC2',                  'cevc2'),
+    (6,  'STVC - R&D',            'stvc-rd'),
+    (7,  'CEVC2 - CySS',          'cevc2-cyss'),
+    (8,  'FCOV - LRM',            'fcov-lrm'),
+    (9,  'CEVC2 - System',        'cevc2-system'),
+    (10, 'OPDC - HRF',            'opdc-hrf'),
+    (11, 'CEVC1 - DSV - UI/UX 1', 'cevc1-dsv-uiux1'),
+    (12, 'CEVC1 - DSV',           'cevc1-dsv'),
+    (13, 'CEVEC',                  'cevec'),
+    (14, 'OPDC - HRD - C&C',     'opdc-hrd-cc'),
+    (15, 'STVC',                   'stvc'),
+    (16, 'FCOV - F&A',            'fcov-fa'),
+    (17, 'CEVC1 - DSV - UI/UX 2', 'cevc1-dsv-uiux2'),
+    (18, 'CEVC1 - AIE',           'cevc1-aie'),
+    (19, 'OPDC - HRF - C&B',     'opdc-hrf-cb'),
+    (20, 'FCOV - GA',             'fcov-ga'),
+    (21, 'FCOV - ISO',            'fcov-iso'),
+    (22, 'STVC - EE',             'stvc-ee'),
+    (23, 'GEU - HUST',            'geu-hust'),
+    (24, 'CEVEC - SAPD',          'cevec-sapd'),
+    (25, 'OPDC - HRF - OD',      'opdc-hrf-od'),
+    (26, 'CEVEC - GSD',           'cevec-gsd'),
+    (27, 'GEU - TM',              'geu-tm'),
+    (28, 'STVC - R&D - DTR',     'stvc-rd-dtr'),
+    (29, 'STVC - R&D - DPS',     'stvc-rd-dps'),
+    (30, 'CEVC3',                  'cevc3'),
+    (31, 'STVC - R&D - AIR',     'stvc-rd-air'),
+    (32, 'CEVC4',                  'cevc4'),
+    (33, 'PAO',                    'pao'),
+    (34, 'GEU',                    'geu'),
+    (35, 'GEU - DUT',             'geu-dut'),
+    (36, 'OPDC - HRD - L&D',     'opdc-hrd-ld'),
+    (37, 'OPDC - HRD - TI',      'opdc-hrd-ti'),
+    (38, 'OPDC - HRF - TA',      'opdc-hrf-ta'),
+    (39, 'GEU - UET',             'geu-uet'),
+    (40, 'STVC - R&D - SDX',     'stvc-rd-sdx'),
+    (41, 'OPDC - HRD - HRBP',    'opdc-hrd-hrbp'),
+    (42, 'PAO - PEC',             'pao-pec'),
+    (43, 'IAV',                    'iav'),
+    (44, 'STVC - Infra',          'stvc-infra'),
+    (45, 'CPV - CGP',             'cpv-cgp'),
+    (46, 'GEU - UIT',             'geu-uit'),
+    (47, 'OPDC - HRD',            'opdc-hrd'),
+    (48, 'BDV',                    'bdv'),
+    (49, 'CPV',                    'cpv'),
+    (50, 'PAO - PAO',             'pao-pao')
+ON CONFLICT (slug) DO NOTHING;
+
+SELECT setval('departments_id_seq', 50);
+
+-- ==========================================
+-- Seed: Users (25 sample Sunners)
+-- ==========================================
+
+INSERT INTO users (google_id, email, name, avatar_url, department_id, role) VALUES
+    ('g_001', 'nguyen.van.an@sun-asterisk.com',    'Nguyen Van An',      NULL, 5,  'user'),
+    ('g_002', 'tran.thi.bich@sun-asterisk.com',    'Tran Thi Bich',      NULL, 11, 'user'),
+    ('g_003', 'le.hoang.cuong@sun-asterisk.com',   'Le Hoang Cuong',     NULL, 4,  'user'),
+    ('g_004', 'pham.minh.duc@sun-asterisk.com',    'Pham Minh Duc',      NULL, 6,  'user'),
+    ('g_005', 'vo.thanh.em@sun-asterisk.com',      'Vo Thanh Em',        NULL, 15, 'user'),
+    ('g_006', 'hoang.thi.phuong@sun-asterisk.com', 'Hoang Thi Phuong',   NULL, 10, 'user'),
+    ('g_007', 'do.quang.gia@sun-asterisk.com',     'Do Quang Gia',       NULL, 1,  'user'),
+    ('g_008', 'bui.ngoc.han@sun-asterisk.com',     'Bui Ngoc Han',       NULL, 30, 'user'),
+    ('g_009', 'dang.van.ich@sun-asterisk.com',     'Dang Van Ich',       NULL, 3,  'user'),
+    ('g_010', 'ngo.thi.kim@sun-asterisk.com',      'Ngo Thi Kim',        NULL, 32, 'user'),
+    ('g_011', 'ly.minh.long@sun-asterisk.com',     'Ly Minh Long',       NULL, 5,  'user'),
+    ('g_012', 'truong.hong.mai@sun-asterisk.com',  'Truong Hong Mai',    NULL, 44, 'user'),
+    ('g_013', 'dinh.van.nam@sun-asterisk.com',     'Dinh Van Nam',       NULL, 33, 'user'),
+    ('g_014', 'ha.thi.oanh@sun-asterisk.com',      'Ha Thi Oanh',        NULL, 48, 'user'),
+    ('g_015', 'vu.duc.phong@sun-asterisk.com',     'Vu Duc Phong',       NULL, 7,  'user'),
+    ('g_016', 'luu.thi.quyen@sun-asterisk.com',    'Luu Thi Quyen',      NULL, 13, 'user'),
+    ('g_017', 'cao.van.rong@sun-asterisk.com',     'Cao Van Rong',       NULL, 34, 'user'),
+    ('g_018', 'duong.thi.son@sun-asterisk.com',    'Duong Thi Son',      NULL, 2,  'user'),
+    ('g_019', 'mai.thanh.tung@sun-asterisk.com',   'Mai Thanh Tung',     NULL, 1,  'admin'),
+    ('g_020', 'trinh.ngoc.uyen@sun-asterisk.com',  'Trinh Ngoc Uyen',   NULL, 12, 'user'),
+    ('g_021', 'phan.van.vinh@sun-asterisk.com',    'Phan Van Vinh',      NULL, 43, 'user'),
+    ('g_022', 'luong.thi.xuan@sun-asterisk.com',   'Luong Thi Xuan',    NULL, 10, 'user'),
+    ('g_023', 'ta.minh.yen@sun-asterisk.com',      'Ta Minh Yen',        NULL, 9,  'user'),
+    ('g_024', 'tang.van.zung@sun-asterisk.com',    'Tang Van Zung',      NULL, 22, 'user'),
+    ('g_025', 'chu.hong.anh@sun-asterisk.com',     'Chu Hong Anh',       NULL, 5,  'user')
+ON CONFLICT (google_id) DO NOTHING;

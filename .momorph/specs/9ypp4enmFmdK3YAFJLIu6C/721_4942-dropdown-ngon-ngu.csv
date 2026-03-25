@@ -1,0 +1,39 @@
+No,itemId,itemName,nameJP,nameTrans,itemType,itemSubtype,buttonType,dataType,required,format,minLength,maxLength,defaultValue,validationNote,description,userAction,transitionNote,databaseTable,databaseColumn,databaseNote,qa
+"A","525:11713","Dropdown-List","言語選択ドロップダウン","Language Dropdown List","dropdown","","","","false","","","","VN","","Purpose and Context
+Dropdown chọn ngôn ngữ hiển thị trên Header. Cho phép người dùng chuyển đổi giữa Tiếng Việt (VN) và English (EN). Giá trị được lưu vào localStorage và áp dụng ngay lập tức cho toàn bộ giao diện.
+
+Display Elements:
+  - Container: Khung dropdown với viền vàng gold (#998C5F); nền tối (#00070C); bo góc 8px; padding 6px
+  - Children: Gồm 2 item con — A.1 (tiếng Việt) và A.2 (tiếng Anh)
+  - Trigger button (khi đóng): Hiển thị cờ quốc gia + mã ngôn ngữ (VN/EN) của ngôn ngữ đang chọn + icon chevron
+
+Function & Logic:
+  - Click trigger button: Mở dropdown panel hiển thị danh sách 2 tùy chọn ngôn ngữ
+  - Click bên ngoài dropdown: Đóng dropdown
+  - Phím Escape: Đóng dropdown
+  - Phím ArrowDown/ArrowUp: Chuyển đổi giữa các tùy chọn
+  - State: Item đang được chọn có nền highlight rgba(255; 234; 158; 0.2) với border-radius 2px","on_click","Mở/đóng danh sách tùy chọn ngôn ngữ; không chuyển trang","","","Giá trị ngôn ngữ được lưu tại localStorage (key: saa_lang); không lưu vào DB.","- Khi người dùng chuyển ngôn ngữ; toàn bộ nội dung trang có cập nhật ngay lập tức hay cần reload?
+- Giá trị mặc định khi người dùng truy cập lần đầu (chưa có giá trị trong localStorage) là VN hay EN?"
+"A.1","I525:11713;362:6085","tiếng Việt","ベトナム語オプション","Vietnamese Language Option","others","list_item","","","false","","","","","","Purpose and Context
+Item tùy chọn ngôn ngữ ""Tiếng Việt"" trong dropdown ngôn ngữ. Đại diện cho lựa chọn hiển thị giao diện bằng Tiếng Việt.
+
+Display Elements:
+  - Icon: Cờ Việt Nam (lá cờ đỏ sao vàng); kích thước 24x24px
+  - Label: Text ""VN""; font Montserrat; weight 700; size 16px; line-height 24px; letter-spacing 0.15px; màu trắng
+
+Function & Logic:
+  - Click: Chọn ngôn ngữ Tiếng Việt (giá trị ""VN""); đóng dropdown; lưu saa_lang = VN vào localStorage; cập nhật toàn bộ giao diện sang Tiếng Việt
+  - Hover: Hiển thị nền highlight
+  - State selected: Nền gold tint rgba(255; 234; 158; 0.2); border-radius 2px","on_click","Chọn ngôn ngữ Tiếng Việt; đóng dropdown; cập nhật giao diện sang Tiếng Việt","","","",""
+"A.2","I525:11713;362:6128","tiếng Anh","英語オプション","English Language Option","button","","icon_text","","false","","","","","","Purpose and Context
+Item tùy chọn ngôn ngữ ""English"" trong dropdown ngôn ngữ. Đại diện cho lựa chọn hiển thị giao diện bằng tiếng Anh.
+
+Display Elements:
+  - Icon: Cờ Anh (Union Jack); kích thước 24x24px
+  - Label: Text ""EN""; font Montserrat; weight 700; size 16px; line-height 24px; letter-spacing 0.15px; màu trắng
+
+Function & Logic:
+  - Click: Chọn ngôn ngữ English (giá trị ""EN""); đóng dropdown; lưu saa_lang = EN vào localStorage; cập nhật toàn bộ giao diện sang tiếng Anh
+  - Hover: Hiển thị nền highlight
+  - State selected: Nền gold tint rgba(255; 234; 158; 0.2); border-radius 2px
+  - State unselected: Nền transparent; border-radius 4px","on_click","Chọn ngôn ngữ English; đóng dropdown; cập nhật giao diện sang tiếng Anh","","","",""

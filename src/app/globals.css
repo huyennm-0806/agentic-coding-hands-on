@@ -10,6 +10,45 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
+	--font-montserrat: var(--font-montserrat);
+	--font-montserrat-alt: var(--font-montserrat-alt);
+
+	/* SAA 2025 design tokens */
+	--color-bg-page: #00101a;
+	--color-bg-header: rgba(0, 0, 0, 0.8);
+	--color-bg-kudos-card: #0f0f0f;
+	--color-btn-login-bg: #ffea9e;
+	--color-btn-login-text: #00101a;
+	--color-btn-login-bg-disabled: rgba(255, 234, 158, 0.5);
+	--color-divider: #2e3940;
+	--color-text-primary: #ffffff;
+	--color-primary-gold: #ffea9e;
+	--color-primary-gold-glow: #fae287;
+	--color-btn-primary-bg: rgba(255, 234, 158, 1);
+	--color-btn-secondary-bg: rgba(255, 234, 158, 0.1);
+	--color-text-white: #ffffff;
+	--color-text-primary-on-btn: #00101a;
+	--color-border-gold: #998c5f;
+	--color-border-award-card: #ffea9e;
+	--color-border-divider: #2e3940;
+	--color-kudos-text: rgba(219, 209, 193, 1);
+	--color-notification-badge: #ff0000;
+	--color-countdown-digit-bg: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.1) 100%);
+	--shadow-award-card: 0 4px 4px 0 rgba(0, 0, 0, 0.25), 0 0 6px 0 #fae287;
+	--shadow-award-card-hover: 0 8px 24px 0 rgba(250, 226, 135, 0.4), 0 0 12px 0 #fae287;
+	--shadow-widget-btn: 0 4px 4px 0 rgba(0, 0, 0, 0.25), 0 0 6px 0 #fae287;
+	--shadow-footer-nav-active: 0 4px 4px rgba(0, 0, 0, 0.25), 0 0 6px #fae287;
+
+	/* Kudo form tokens */
+	--color-form-bg: #fff8e1;
+	--color-overlay: rgba(0, 16, 26, 0.8);
+	--color-border-kudo: #998c5f;
+	--color-link-red: #e46060;
+	--color-delete-btn: #d4271d;
+	--color-required-asterisk: #cf1322;
+	--color-dropdown-bg: #00070c;
+	--color-selected-highlight: rgba(255, 234, 158, 0.2);
+	--color-text-placeholder: #999999;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +62,21 @@ body {
 	background: var(--background);
 	color: var(--foreground);
 	font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Kudo card rich-text message body — strips Tiptap default margins */
+.kudo-message-body p,
+.kudo-message-body ol,
+.kudo-message-body ul,
+.kudo-message-body blockquote {
+	margin: 0;
+	padding: 0;
+}
+.kudo-message-body ol,
+.kudo-message-body ul {
+	padding-left: 1.25em;
+}
+.kudo-message-body blockquote {
+	border-left: 3px solid rgba(255, 234, 158, 0.4);
+	padding-left: 10px;
 }

@@ -1,52 +1,134 @@
-import Image from "next/image";
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+import type { Metadata } from 'next';
+import React from 'react';
 
-export default function Home() {
+import HomepageClientShell from '@/app/HomepageClientShell';
+import HomepageFooter from '@/components/layout/HomepageFooter';
+import AwardsSection from '@/features/homepage/components/AwardsSection';
+import HeroBackground from '@/features/homepage/components/HeroBackground';
+import HeroSection from '@/features/homepage/components/HeroSection';
+import KudosSection from '@/features/homepage/components/KudosSection';
+import RootFurtherContent from '@/features/homepage/components/RootFurtherContent';
+import { fetchAwardCategories } from '@/features/homepage/services/award-service';
+import { parseTargetDatetime } from '@/features/homepage/services/event-service';
+import { fetchKudosPromo } from '@/features/homepage/services/kudos-service';
+import { createClient } from '@/libs/supabase/server';
+
+export const metadata: Metadata = {
+	title: 'Sun* Annual Awards 2025 | ROOT FURTHER',
+	description: 'SAA 2025 — ROOT FURTHER. Khám phá hệ thống giải thưởng Sun* Annual Awards 2025.',
+	openGraph: {
+		title: 'Sun* Annual Awards 2025 | ROOT FURTHER',
+		description: 'SAA 2025 — ROOT FURTHER. Khám phá hệ thống giải thưởng Sun* Annual Awards 2025.',
+		images: [{ url: '/assets/homepage/images/hero-bg.jpg' }],
+	},
+};
+
+type SupabaseUser = {
+	id: string;
+	email?: string;
+	role?: string;
+	avatarUrl?: string;
+};
+
+/**
+ * Homepage — Server Component page.
+ * Fetches all data in parallel and renders full page layout.
+ */
+export default async function HomePage(): Promise<React.ReactElement> {
+	// Resolve all data in parallel
+	const [targetDatetime, kudosPromo, sessionResult] = await Promise.all([
+		(async (): Promise<string> => {
+			try {
+				const { env } = await getCloudflareContext({ async: true });
+				const raw: string | undefined = env.SAA_EVENT_TARGET_DATETIME;
+				// Fallback: if undefined, pass empty string per T067
+				return parseTargetDatetime(raw ?? '');
+			} catch {
+				return '';
+			}
+		})(),
+		Promise.resolve(fetchKudosPromo()),
+		(async (): Promise<{ user: SupabaseUser | null; unreadCount: number }> => {
+			try {
+				const supabase = await createClient();
+				const { data } = await supabase.auth.getUser();
+				if (!data.user) return { user: null, unreadCount: 0 };
+				const user: SupabaseUser = {
+					id: data.user.id,
+					email: data.user.email ?? undefined,
+					role: (data.user.user_metadata?.role as string | undefined) ?? undefined,
+					avatarUrl:
+						(data.user.user_metadata?.avatar_url as string | undefined) ?? undefined,
+				};
+				// TODO: Replace with real unread count query once notifications table is ready
+				return { user, unreadCount: 0 };
+			} catch {
+				return { user: null, unreadCount: 0 };
+			}
+		})(),
+	]);
+
+	const { user, unreadCount } = sessionResult;
+
 	return (
-		<div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-			<main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-				<Image className="dark:invert" src="/next.svg" alt="Next.js logo" width={180} height={38} priority />
-				<ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-					<li className="mb-2 tracking-[-.01em]">
-						Get started by editing{" "}
-						<code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-							src/app/page.tsx
-						</code>
-						.
-					</li>
-					<li className="tracking-[-.01em]">Save and see your changes instantly.</li>
-				</ol>
+		<>
+			{/* Sticky Header + Floating Widget — Client Components with ssr:false */}
+			<HomepageClientShell user={user} unreadNotificationCount={unreadCount} />
 
-				<div className="flex gap-4 items-center flex-col sm:flex-row">
-					<a
-						className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-						href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Read our docs
-					</a>
+			<main
+				style={{
+					background: '#00101A',
+					minHeight: '100vh',
+					color: '#FFFFFF',
+					position: 'relative',
+				}}
+			>
+				{/* Page-level hero background (1512×1392px, absolute) — matches Keyvisual Background GROUP in design */}
+				<div
+					aria-hidden="true"
+					style={{
+						position: 'absolute',
+						top: 0,
+						left: 0,
+						width: '100%',
+						height: 1392,
+						overflow: 'hidden',
+						zIndex: 0,
+					}}
+				>
+					<HeroBackground />
+				</div>
+
+				{/* Bìa FRAME — all sections in natural flow, matches design: flex-col gap:120 py:96 px:144 */}
+				<div
+					style={{
+						position: 'relative',
+						zIndex: 1,
+						padding: '96px 144px',
+						display: 'flex',
+						flexDirection: 'column',
+						gap: 120,
+					}}
+				>
+					{/* Hero Section — content only (logo, countdown, event info, CTA) */}
+					<HeroSection targetDatetime={targetDatetime} />
+
+					{/* ROOT FURTHER content block */}
+					<RootFurtherContent />
+
+					{/* Awards Section */}
+					<AwardsSection awards={fetchAwardCategories()} />
+				</div>
+
+				{/* Sun* Kudos Section — outside Bìa FRAME per design */}
+				<div style={{ padding: '0 144px 96px' }}>
+					<KudosSection kudosPromo={kudosPromo} />
 				</div>
 			</main>
-			<footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image aria-hidden src="/file.svg" alt="File icon" width={16} height={16} />
-					Learn
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image aria-hidden src="/globe.svg" alt="Globe icon" width={16} height={16} />
-					Go to nextjs.org →
-				</a>
-			</footer>
-		</div>
+
+			{/* Footer */}
+			<HomepageFooter />
+		</>
 	);
 }

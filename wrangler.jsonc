@@ -49,15 +49,22 @@
    * Note: Use secrets to store sensitive data.
    * https://developers.cloudflare.com/workers/configuration/secrets/
    */
+  "vars": {
+    "SAA_EVENT_TARGET_DATETIME": "",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://rhetrnqjsavebvbgaqqg.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_zzOsDyQz4dSVVHmL4Q7BNw_f1oIPZCO"
+  },
   "env": {
     "staging": {
       "vars": {
-        "NEXTJS_ENV": "staging"
+        "NEXTJS_ENV": "staging",
+        "SAA_EVENT_TARGET_DATETIME": ""
       }
     },
     "production": {
       "vars": {
-        "NEXTJS_ENV": "production"
+        "NEXTJS_ENV": "production",
+        "SAA_EVENT_TARGET_DATETIME": ""
       }
     }
   }

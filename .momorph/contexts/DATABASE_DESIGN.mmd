@@ -1,0 +1,143 @@
+erDiagram
+    departments ||--o{ users : has
+    departments {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        timestamptz created_at
+    }
+
+    users ||--o{ kudos_sent : sends
+    users ||--o{ kudos_received : receives
+    users ||--o{ kudo_hearts : gives
+    users ||--o{ user_badges : earns
+    users ||--o{ secret_boxes : owns
+    users ||--o{ notifications : receives
+    users {
+        bigint id PK
+        varchar google_id UK
+        varchar email UK
+        varchar name
+        varchar avatar_url
+        bigint department_id FK
+        varchar role
+        varchar language_preference
+        int asterisk_count
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    event_config {
+        bigint id PK
+        timestamptz event_start_at
+        varchar event_date
+        varchar event_time
+        varchar event_venue
+        varchar livestream_note
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    award_categories {
+        bigint id PK
+        varchar name
+        varchar slug UK
+        text description
+        int quantity
+        varchar quantity_unit
+        decimal prize_value
+        decimal prize_value_team
+        varchar image_url
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    kudos ||--|{ kudo_hashtags : tagged_with
+    kudos ||--o{ kudo_images : has
+    kudos ||--o{ kudo_hearts : receives
+    kudos ||--o{ secret_boxes : generates
+    kudos {
+        bigint id PK
+        bigint sender_id FK
+        bigint receiver_id FK
+        text content
+        boolean is_anonymous
+        varchar anonymous_name
+        int heart_count
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+
+    hashtags ||--o{ kudo_hashtags : used_in
+    hashtags {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        timestamptz created_at
+    }
+
+    kudo_hashtags {
+        bigint id PK
+        bigint kudo_id FK
+        bigint hashtag_id FK
+    }
+
+    kudo_images {
+        bigint id PK
+        bigint kudo_id FK
+        varchar image_url
+        int sort_order
+        timestamptz created_at
+    }
+
+    kudo_hearts {
+        bigint id PK
+        bigint kudo_id FK
+        bigint user_id FK
+        timestamptz created_at
+    }
+
+    badges ||--o{ user_badges : awarded_as
+    badges ||--o{ secret_boxes : contains
+    badges {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        text description
+        varchar image_url
+        decimal probability
+        timestamptz created_at
+    }
+
+    user_badges {
+        bigint id PK
+        bigint user_id FK
+        bigint badge_id FK
+        timestamptz opened_at
+    }
+
+    secret_boxes {
+        bigint id PK
+        bigint user_id FK
+        varchar source
+        bigint source_kudo_id FK
+        boolean is_opened
+        timestamptz opened_at
+        bigint badge_id FK
+        timestamptz created_at
+    }
+
+    notifications {
+        bigint id PK
+        bigint user_id FK
+        varchar type
+        varchar title
+        text body
+        varchar reference_type
+        bigint reference_id
+        boolean is_read
+        timestamptz created_at
+    }

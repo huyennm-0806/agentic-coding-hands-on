@@ -1,0 +1,7 @@
+# Viet Kudo - ACCESSING Test Cases
+
+| TC_ID | Sub_Category | Test_Objective | Precondition | Test_Data | Steps | Expected_Result | Priority |
+|-------|-------------|----------------|--------------|-----------|-------|-----------------|----------|
+| VK-ACC-001 | Authentication required | Verify unauthenticated user cannot access Write Kudo modal | Browser is open; user is not authenticated | N/A | 1. Open browser without logging in 2. Navigate to Kudos Live Board 3. Attempt to click CTA input to open Write Kudo modal | User is redirected to login page or shown an authentication prompt; Write Kudo modal does not open | High |
+| VK-ACC-002 | Authentication required | Verify authenticated user can access Write Kudo modal | User is logged in with valid credentials | Valid user account | 1. Log in with valid credentials 2. Navigate to Kudos Live Board 3. Click CTA input to open Write Kudo modal | Write Kudo modal opens successfully displaying the form with title, recipient field, toolbar, textarea, hashtag field, image upload, anonymous checkbox, and cancel/submit buttons | High |
+| VK-ACC-003 | Modal access from live board | Verify Write Kudo modal opens from Kudos Live Board CTA | User is authenticated and on Kudos Live Board | N/A | 1. Navigate to Kudos Live Board 2. Click the CTA input area | Write Kudo modal opens as an overlay with title "Gui loi cam on va ghi nhan den dong doi" | High |
